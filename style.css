@@ -1,0 +1,441 @@
+/* 個別選手紹介ページ */
+.player-profile {
+    width: 90%;
+    max-width: 800px;
+    margin: 50px auto;
+    text-align: center;
+}
+
+.player-profile h2 {
+    font-size: 32px;
+    letter-spacing: 3px;
+}
+
+.profile-content {
+    margin: 35px 0;
+    padding: 25px;
+    background: #242433;
+    border-radius: 12px;
+}
+/* 全体設定 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #101018;
+    color: white;
+    font-family: sans-serif;
+}
+
+/* ヘッダー */
+.header {
+    text-align: center;
+    padding: 35px 10px;
+    background: linear-gradient(135deg, #15152b, #30304c);
+}
+
+.header h1 {
+    margin: 0;
+    letter-spacing: 4px;
+}
+
+.header p {
+    letter-spacing: 3px;
+    color: #b8b8d0;
+}
+
+/*各セクション*/
+.stage-section,
+.player-section {
+    width: 95%;
+    max-width: 1200px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+
+
+/* ステージ全体 */
+.stage-window {
+    position: relative;
+    width: 100%;
+    height: 700px;
+
+    overflow: hidden;
+
+    background-image: url("images/stage.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* 選手のスクロール領域 */
+.player-scroll {
+    position: absolute;
+    inset: 0;
+
+    height: 100%;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    /* 1段ずつスクロール */
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+
+    scrollbar-width: thin;
+    scrollbar-color: #c5a45c transparent;
+}
+
+/* 選手4人をまとめる1段 */
+.player-row {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 5px;
+    padding: 20px 10px;
+
+    /* この段の先頭で停止 */
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+/* 選手ボタン */
+.player-hotspot {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    overflow: visible;
+}
+
+/* 選手画像 */
+.player-hotspot img {
+    height: 65%;
+    width: 110%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    object-position: center bottom;
+    margin-bottom: 35px;
+}
+
+/* 選手名 */
+.player-hotspot span {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    z-index: 2;
+}
+
+/* ホバー時 */
+.player-hotspot:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* スマートフォン */
+@media (max-width: 600px) {
+
+    .stage-window {
+        height: 70vh;
+        min-height: 450px;
+    }
+
+    .player-row {
+        padding: 15px 5px;
+        gap: 3px;
+    }
+
+    .player-hotspot img {
+        height: 85%;
+    }
+
+    .player-hotspot span {
+        font-size: 9px;
+    }
+}
+
+
+
+/* 選手一覧 */
+.player-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.player-card {
+    background: #242433;
+    border: 1px solid #45455a;
+    border-radius: 10px;
+    padding: 15px 5px;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.player-card:hover {
+    background: #454568;
+    transform: translateY(-4px);
+}
+
+.player-card h3 {
+    font-size: 15px;
+    margin: 5px 0;
+}
+
+/* フッター */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #999;
+    background: #08080d;
+}
+
+
+/* ==============================
+   選手紹介ページ
+============================== */
+
+.player-page {
+    margin: 0;
+    min-height: 100vh;
+    background: #111;
+    color: #fff;
+    font-family: sans-serif;
+}
+
+/* ヘッダー */
+.player-page .header {
+    text-align: center;
+    padding: 35px 15px;
+    background: #080808;
+    border-bottom: 1px solid #9b7b3c;
+}
+
+.player-page .header h1 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: 4px;
+}
+
+.player-page .header p {
+    margin: 8px 0 0;
+    color: #c5a45c;
+    letter-spacing: 3px;
+}
+
+/* メイン領域 */
+.player-page .player-profile {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 45px 0;
+}
+
+/* 選手名 */
+.player-page #player-name {
+    margin: 0;
+    text-align: center;
+    font-size: 36px;
+    letter-spacing: 3px;
+}
+
+.player-page #player-number {
+    margin: 10px 0 45px;
+    text-align: center;
+    color: #c5a45c;
+    letter-spacing: 2px;
+}
+
+/* PROFILE見出し */
+.player-page .profile-content {
+    margin-bottom: 70px;
+}
+
+.player-page .profile-content h3 {
+    margin-bottom: 25px;
+    font-size: 25px;
+    letter-spacing: 3px;
+    color: #c5a45c;
+    border-bottom: 1px solid #9b7b3c;
+    padding-bottom: 10px;
+}
+
+/* 基本プロフィール */
+.player-page .profile-row {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.player-page .profile-text {
+    flex: 1;
+    font-size: 17px;
+    line-height: 2;
+}
+
+.player-page .profile-media {
+    flex: 1;
+    text-align: center;
+}
+
+.player-page .profile-media img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* 紹介セクション */
+.player-page .player-section {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 75px;
+    padding: 30px 0;
+    border-top: 1px solid #444;
+}
+
+/* 左右の入れ替え */
+.player-page .player-section.left {
+    flex-direction: row-reverse;
+}
+
+/* 紹介文 */
+.player-page .section-text {
+    flex: 1;
+}
+
+.player-page .section-text h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #c5a45c;
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.player-page .section-text p {
+    font-size: 16px;
+    line-height: 2;
+}
+
+/* 画像・動画 */
+.player-page .section-media {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.player-page .section-media img,
+.player-page .section-media video {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #000;
+}
+
+/* 一覧に戻るボタン */
+.player-page .player-card {
+    display: block;
+    margin: 30px auto 0;
+    padding: 14px 35px;
+    background: transparent;
+    color: #c5a45c;
+    border: 1px solid #c5a45c;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.player-page .player-card:hover {
+    background: #c5a45c;
+    color: #111;
+}
+
+.player-page .profile-text p,
+    .player-page .section-text p {
+    white-space: pre-line;
+    }
+
+/* スマートフォン対応 */
+@media screen and (max-width: 700px) {
+
+    .player-page .header h1 {
+        font-size: 21px;
+    }
+
+    .player-page .player-profile {
+        width: 92%;
+        padding: 30px 0;
+    }
+
+    .player-page #player-name {
+        font-size: 27px;
+    }
+
+    .player-page #player-number {
+        margin-bottom: 35px;
+    }
+
+    .player-page .profile-row,
+    .player-page .player-section,
+    .player-page .player-section.left {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .player-page .profile-text,
+    .player-page .profile-media,
+    .player-page .section-text,
+    .player-page .section-media {
+        width: 100%;
+    }
+
+    .player-page .profile-content {
+        margin-bottom: 45px;
+    }
+
+    .player-page .player-section {
+        margin-bottom: 45px;
+        padding-top: 25px;
+    }
+
+    .player-page .section-text h3 {
+        font-size: 22px;
+    }
+
+    .player-page .profile-text,
+    .player-page .section-text p {
+        font-size: 15px;
+    }
+
+}

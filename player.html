@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>選手紹介</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="player-page">
+
+    <header class="header">
+        <h1>DANCE COMPETITION</h1>
+        <p>PLAYER PROFILE</p>
+    </header>
+
+    <main class="player-profile">
+
+        <!-- 選手名・番号 -->
+        <h2 id="player-name">選手名</h2>
+        <p id="player-number"></p>
+
+        <!-- 基本プロフィール -->
+        <section class="profile-content">
+            <h3>テーマ</h3>
+            <div id="player-profile"></div>
+        </section>
+
+        <!-- 選手ごとの紹介セクション -->
+        <section id="player-sections"></section>
+
+        <!-- 一覧に戻る -->
+        <button class="player-card" onclick="history.back()">
+            一覧に戻る
+        </button>
+
+    </main>
+
+    <script src="player.js"></script>
+
+</body>
+</html>
