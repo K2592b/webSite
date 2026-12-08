@@ -158,22 +158,23 @@ body {
 /* スマートフォン */
 @media (max-width: 600px) {
 
-    .stage-window {
-        height: 70vh;
-        min-height: 450px;
-    }
-
+    /* 選手2人をまとめる1段 */
     .player-row {
-        padding: 15px 5px;
-        gap: 3px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 15px 10px;
+        gap: 5px;
     }
 
+    /* 選手画像 */
     .player-hotspot img {
-        height: 85%;
+        height: 82%;
+        width: 100%;
+        margin-bottom: 35px;
     }
 
+    /* 選手名 */
     .player-hotspot span {
-        font-size: 9px;
+        font-size: 12px;
     }
 }
 
@@ -381,10 +382,11 @@ footer {
     color: #111;
 }
 
+/* 文章内の改行を自動調整 */
 .player-page .profile-text p,
-    .player-page .section-text p {
-    white-space: pre-line;
-    }
+.player-page .section-text p {
+    white-space: normal;
+}
 
 /* スマートフォン対応 */
 @media screen and (max-width: 700px) {

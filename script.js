@@ -14,46 +14,70 @@ const players = [
     { id: 12, name: "PLAYER 12", image: "player12.png" },
 ];
 
+
 // 選手一覧を取得
 const playerList = document.getElementById("player-list");
 
-// 4人ずつグループ化
-for (let i = 0; i < players.length; i += 4) {
+// 画面幅に応じて選手の表示人数を変更
+function renderPlayers() {
 
-    // 1段分の領域を作成
-    const row = document.createElement("div");
-    row.className = "player-row";
+    // スマホなら2人、PCなら4人
+    const isMobile = window.matchMedia("(max-width: 600px)").matches;
+    const playersPerRow = isMobile ? 2 : 4;
 
-    // 4人分の選手を取得
-    const rowPlayers = players.slice(i, i + 4);
+    // 既存の選手表示をクリア
+    playerList.innerHTML = "";
 
-    rowPlayers.forEach(player => {
+    // 指定人数ずつグループ化
+    for (let i = 0; i < players.length; i += playersPerRow) {
 
-        const button = document.createElement("button");
+        // 1段分の領域を作成
+        const row = document.createElement("div");
+        row.className = "player-row";
 
-        button.className = "player-hotspot";
+        // 1段分の選手を取得
+        const rowPlayers = players.slice(i, i + playersPerRow);
 
-        button.dataset.player = player.id;
+        rowPlayers.forEach(player => {
 
-        button.innerHTML = `
-            <img src="images/players/${player.image}"
-                 alt="${player.name}">
+            const button = document.createElement("button");
 
-            <span>${player.name}</span>
-        `;
+            button.className = "player-hotspot";
+            button.dataset.player = player.id;
 
-        // クリックすると個別紹介ページへ
-        button.addEventListener("click", () => {
-            openPlayer(player.id);
+            button.innerHTML = `
+                <img src="images/players/${player.image}"
+                     alt="${player.name}">
+
+                <span>${player.name}</span>
+            `;
+
+            // クリックすると個別紹介ページへ
+            button.addEventListener("click", () => {
+                openPlayer(player.id);
+            });
+
+            row.appendChild(button);
         });
 
-        row.appendChild(button);
-
-    });
-
-    // 1段分を一覧に追加
-    playerList.appendChild(row);
+        // 1段分を一覧に追加
+        playerList.appendChild(row);
+    }
 }
+
+// 最初の表示
+renderPlayers();
+
+// 画面幅が変わった場合も再描画
+const screenSize = window.matchMedia("(max-width: 600px)");
+
+screenSize.addEventListener("change", renderPlayers);
+
+// 個別紹介ページへ移動
+function openPlayer(id) {
+    location.href = `player.html?id=${id}`;
+}
+
 
 // 個別紹介ページへ移動
 function openPlayer(id) {
