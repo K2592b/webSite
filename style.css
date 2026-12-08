@@ -167,9 +167,9 @@ body {
 
     /* 選手画像 */
     .player-hotspot img {
-        height: 82%;
+        height: 90%;
         width: 100%;
-        margin-bottom: 35px;
+        margin-bottom: 45px;
     }
 
     /* 選手名 */
